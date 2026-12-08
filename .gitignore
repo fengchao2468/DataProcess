@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.uv/
+
+# PaddleOCR / 模型推理输出与测试大文件
+output/
+output_clean/

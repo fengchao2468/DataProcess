@@ -1,0 +1,8 @@
+May 1999
+[38]M. A. Chen, S. D. Collins and R. L. Smith, "A micromachined pressure sensor with fiber-optic interferometric readout," Sensors and Actuators,Vol.43,Issue1-3,pp.196–201, May 1994.
+[39]Sneh, A. and Johnson, K.M., "High-speed continuously tunable liquid crystal filter for WDM networks," Journal of Lightwave Technology, Vol. 14, Issue 6,pp.1067-1080,Jun 1996
+[40]Sadot, D. and Boimovich, E., "Tunable Optical Filters for Dense WDM Networks," in IEEE Communications Magazine, Vol. 36, Issue 12, pp.50-55, Dec 1998
+[41]M. Born and E. Wolf, Principles of Optics, 7th ed. (Cambridge U. Press, 1999).[42]Hill, K.O. and Meltz, G., "Fiber Bragg Grating Technology Fundamentals and Overview," Journal of Lightwave Technology, Vol. 15, Issue 8, pp.1263-1276,Aug 1997
+[43]W. W. Morey, G. Meltz and W. H. Glenn, "Fiber optic Bragg grating sensors",Proc. SPIE,vol.1169,pp. 98-107,1989[44]A.B.L. Ribeiro, Y. J. Rao, L. Zhang, I. Bennion and D.A. Jackson,"A combined spatial- and time-division-multiplexing tree topology for fiber grating sensor systems,,"Appl. Opt. vol.35, pp. 2267–2273,1996.
+[45]J. Stone and L. W. Stulz,"Pigtailed high-finesse tunable fiber Fabry-Perot interferometers with large, medium and small free spectral ranges,," Electron. Lett.,vol.23, Issue.15,pp. 781–783,1987.
+[46]M. Shirasaki, "Temperature Insensitive Design of Fabry-Perot Etalon," Photonics Technology Letters, IEEE, Vol.11, Issue. 11, pp. 1431-1433,Nov 1999[47]I. T. Jolliffe, "Choosing a subset of principal components or variables," in Principal Component Analysis, 2nd ed.(Springer, 2002), pp. 115–118

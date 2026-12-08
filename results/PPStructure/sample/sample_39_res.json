@@ -1,0 +1,435 @@
+{
+    "input_path": "../data/sample.pdf",
+    "page_index": 39,
+    "page_count": 74,
+    "width": 1129,
+    "height": 1663,
+    "model_settings": {
+        "use_doc_preprocessor": true,
+        "use_seal_recognition": false,
+        "use_table_recognition": true,
+        "use_formula_recognition": true,
+        "use_chart_recognition": true,
+        "use_region_detection": true,
+        "format_block_content": false,
+        "markdown_ignore_labels": [
+            "number",
+            "footnote",
+            "header",
+            "header_image",
+            "footer",
+            "footer_image",
+            "aside_text"
+        ]
+    },
+    "parsing_res_list": [
+        {
+            "block_label": "header",
+            "block_content": "3主成分分析技术",
+            "block_bbox": [
+                480,
+                59,
+                637,
+                78
+            ],
+            "block_id": 0,
+            "block_order": null
+        },
+        {
+            "block_label": "text",
+            "block_content": "法，建立用于被测样品分类或者等级划分的预测模型。所以，将PCA技术和荧光光谱技术相结合，利用线性判别分析法将会很好的实现茶叶种类的区分和茶叶等级的判定。\n",
+            "block_bbox": [
+                131,
+                126,
+                985,
+                244
+            ],
+            "block_id": 1,
+            "block_order": 1
+        },
+        {
+            "block_label": "number",
+            "block_content": "31",
+            "block_bbox": [
+                962,
+                1527,
+                980,
+                1541
+            ],
+            "block_id": 2,
+            "block_order": null
+        },
+        {
+            "block_label": "footer",
+            "block_content": "中国知网https://www.cnki.net ",
+            "block_bbox": [
+                38,
+                1599,
+                382,
+                1624
+            ],
+            "block_id": 3,
+            "block_order": null
+        }
+    ],
+    "doc_preprocessor_res": {
+        "input_path": null,
+        "page_index": null,
+        "model_settings": {
+            "use_doc_orientation_classify": false,
+            "use_doc_unwarping": false
+        },
+        "angle": -1
+    },
+    "layout_det_res": {
+        "input_path": null,
+        "page_index": null,
+        "boxes": [
+            {
+                "cls_id": 2,
+                "label": "text",
+                "score": 0.9774314761161804,
+                "coordinate": [
+                    131.38232421875,
+                    126.71398162841797,
+                    985.11669921875,
+                    244.47430419921875
+                ]
+            },
+            {
+                "cls_id": 12,
+                "label": "header",
+                "score": 0.9114459156990051,
+                "coordinate": [
+                    480.5948791503906,
+                    59.77754592895508,
+                    637.3243408203125,
+                    78.36851501464844
+                ]
+            },
+            {
+                "cls_id": 14,
+                "label": "footer",
+                "score": 0.896157443523407,
+                "coordinate": [
+                    38.38569641113281,
+                    1599.93896484375,
+                    382.033447265625,
+                    1624.99560546875
+                ]
+            },
+            {
+                "cls_id": 3,
+                "label": "number",
+                "score": 0.8149289488792419,
+                "coordinate": [
+                    962.7586669921875,
+                    1527.160888671875,
+                    980.5496826171875,
+                    1541.835205078125
+                ]
+            }
+        ]
+    },
+    "overall_ocr_res": {
+        "input_path": null,
+        "page_index": null,
+        "model_settings": {
+            "use_doc_preprocessor": false,
+            "use_textline_orientation": true
+        },
+        "dt_polys": [
+            [
+                [
+                    481,
+                    60
+                ],
+                [
+                    639,
+                    60
+                ],
+                [
+                    639,
+                    81
+                ],
+                [
+                    481,
+                    81
+                ]
+            ],
+            [
+                [
+                    137,
+                    129
+                ],
+                [
+                    985,
+                    128
+                ],
+                [
+                    985,
+                    152
+                ],
+                [
+                    137,
+                    153
+                ]
+            ],
+            [
+                [
+                    137,
+                    176
+                ],
+                [
+                    985,
+                    174
+                ],
+                [
+                    985,
+                    198
+                ],
+                [
+                    137,
+                    200
+                ]
+            ],
+            [
+                [
+                    134,
+                    221
+                ],
+                [
+                    268,
+                    221
+                ],
+                [
+                    268,
+                    248
+                ],
+                [
+                    134,
+                    248
+                ]
+            ],
+            [
+                [
+                    961,
+                    1525
+                ],
+                [
+                    986,
+                    1525
+                ],
+                [
+                    986,
+                    1548
+                ],
+                [
+                    961,
+                    1548
+                ]
+            ],
+            [
+                [
+                    38,
+                    1599
+                ],
+                [
+                    384,
+                    1599
+                ],
+                [
+                    384,
+                    1629
+                ],
+                [
+                    38,
+                    1629
+                ]
+            ]
+        ],
+        "text_det_params": {
+            "limit_side_len": 736,
+            "limit_type": "min",
+            "thresh": 0.3,
+            "max_side_limit": 4000,
+            "box_thresh": 0.6,
+            "unclip_ratio": 1.5
+        },
+        "text_type": "general",
+        "textline_orientation_angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "text_rec_score_thresh": 0.0,
+        "return_word_box": false,
+        "rec_texts": [
+            "3主成分分析技术",
+            "法，建立用于被测样品分类或者等级划分的预测模型。所以，将PCA技术和荧",
+            "光光谱技术相结合，利用线性判别分析法将会很好的实现茶叶种类的区分和茶叶",
+            "等级的判定。",
+            "31",
+            "中国知网https://www.cnki.net"
+        ],
+        "rec_scores": [
+            0.9992064237594604,
+            0.9993541240692139,
+            0.9995602369308472,
+            0.9990348219871521,
+            0.9952141046524048,
+            0.9554988741874695
+        ],
+        "rec_polys": [
+            [
+                [
+                    481,
+                    60
+                ],
+                [
+                    639,
+                    60
+                ],
+                [
+                    639,
+                    81
+                ],
+                [
+                    481,
+                    81
+                ]
+            ],
+            [
+                [
+                    137,
+                    129
+                ],
+                [
+                    985,
+                    128
+                ],
+                [
+                    985,
+                    152
+                ],
+                [
+                    137,
+                    153
+                ]
+            ],
+            [
+                [
+                    137,
+                    176
+                ],
+                [
+                    985,
+                    174
+                ],
+                [
+                    985,
+                    198
+                ],
+                [
+                    137,
+                    200
+                ]
+            ],
+            [
+                [
+                    134,
+                    221
+                ],
+                [
+                    268,
+                    221
+                ],
+                [
+                    268,
+                    248
+                ],
+                [
+                    134,
+                    248
+                ]
+            ],
+            [
+                [
+                    961,
+                    1525
+                ],
+                [
+                    986,
+                    1525
+                ],
+                [
+                    986,
+                    1548
+                ],
+                [
+                    961,
+                    1548
+                ]
+            ],
+            [
+                [
+                    38,
+                    1599
+                ],
+                [
+                    384,
+                    1599
+                ],
+                [
+                    384,
+                    1629
+                ],
+                [
+                    38,
+                    1629
+                ]
+            ]
+        ],
+        "rec_boxes": [
+            [
+                481,
+                60,
+                639,
+                81
+            ],
+            [
+                137,
+                128,
+                985,
+                153
+            ],
+            [
+                137,
+                174,
+                985,
+                200
+            ],
+            [
+                134,
+                221,
+                268,
+                248
+            ],
+            [
+                961,
+                1525,
+                986,
+                1548
+            ],
+            [
+                38,
+                1599,
+                384,
+                1629
+            ]
+        ]
+    }
+}

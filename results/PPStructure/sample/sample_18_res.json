@@ -1,0 +1,390 @@
+{
+    "input_path": "../data/sample.pdf",
+    "page_index": 18,
+    "page_count": 74,
+    "width": 1129,
+    "height": 1663,
+    "model_settings": {
+        "use_doc_preprocessor": true,
+        "use_seal_recognition": false,
+        "use_table_recognition": true,
+        "use_formula_recognition": true,
+        "use_chart_recognition": true,
+        "use_region_detection": true,
+        "format_block_content": false,
+        "markdown_ignore_labels": [
+            "number",
+            "footnote",
+            "header",
+            "header_image",
+            "footer",
+            "footer_image",
+            "aside_text"
+        ]
+    },
+    "parsing_res_list": [
+        {
+            "block_label": "header",
+            "block_content": "浙江大学硕士学位论文",
+            "block_bbox": [
+                475,
+                44,
+                659,
+                63
+            ],
+            "block_id": 0,
+            "block_order": null
+        },
+        {
+            "block_label": "text",
+            "block_content": "种类，鉴定茶叶质量的高低。",
+            "block_bbox": [
+                140,
+                113,
+                447,
+                137
+            ],
+            "block_id": 1,
+            "block_order": 1
+        },
+        {
+            "block_label": "number",
+            "block_content": "10",
+            "block_bbox": [
+                150,
+                1539,
+                167,
+                1554
+            ],
+            "block_id": 2,
+            "block_order": null
+        },
+        {
+            "block_label": "footer",
+            "block_content": "中国知网https://www.cnki.net ",
+            "block_bbox": [
+                38,
+                1599,
+                382,
+                1624
+            ],
+            "block_id": 3,
+            "block_order": null
+        }
+    ],
+    "doc_preprocessor_res": {
+        "input_path": null,
+        "page_index": null,
+        "model_settings": {
+            "use_doc_orientation_classify": false,
+            "use_doc_unwarping": false
+        },
+        "angle": -1
+    },
+    "layout_det_res": {
+        "input_path": null,
+        "page_index": null,
+        "boxes": [
+            {
+                "cls_id": 12,
+                "label": "header",
+                "score": 0.916786253452301,
+                "coordinate": [
+                    475.75970458984375,
+                    44.71818542480469,
+                    659.7848510742188,
+                    63.980751037597656
+                ]
+            },
+            {
+                "cls_id": 2,
+                "label": "text",
+                "score": 0.9110962748527527,
+                "coordinate": [
+                    140.22894287109375,
+                    113.70364379882812,
+                    447.82977294921875,
+                    137.072509765625
+                ]
+            },
+            {
+                "cls_id": 14,
+                "label": "footer",
+                "score": 0.9001652002334595,
+                "coordinate": [
+                    38.59117126464844,
+                    1599.9296875,
+                    382.0517578125,
+                    1624.966796875
+                ]
+            },
+            {
+                "cls_id": 3,
+                "label": "number",
+                "score": 0.8242560625076294,
+                "coordinate": [
+                    150.45791625976562,
+                    1539.4312744140625,
+                    167.78097534179688,
+                    1554.6727294921875
+                ]
+            }
+        ]
+    },
+    "overall_ocr_res": {
+        "input_path": null,
+        "page_index": null,
+        "model_settings": {
+            "use_doc_preprocessor": false,
+            "use_textline_orientation": true
+        },
+        "dt_polys": [
+            [
+                [
+                    479,
+                    45
+                ],
+                [
+                    661,
+                    45
+                ],
+                [
+                    661,
+                    65
+                ],
+                [
+                    479,
+                    65
+                ]
+            ],
+            [
+                [
+                    146,
+                    115
+                ],
+                [
+                    448,
+                    115
+                ],
+                [
+                    448,
+                    138
+                ],
+                [
+                    146,
+                    138
+                ]
+            ],
+            [
+                [
+                    147,
+                    1536
+                ],
+                [
+                    172,
+                    1536
+                ],
+                [
+                    172,
+                    1560
+                ],
+                [
+                    147,
+                    1560
+                ]
+            ],
+            [
+                [
+                    39,
+                    1600
+                ],
+                [
+                    172,
+                    1600
+                ],
+                [
+                    172,
+                    1628
+                ],
+                [
+                    39,
+                    1628
+                ]
+            ],
+            [
+                [
+                    159,
+                    1601
+                ],
+                [
+                    383,
+                    1601
+                ],
+                [
+                    383,
+                    1628
+                ],
+                [
+                    159,
+                    1628
+                ]
+            ]
+        ],
+        "text_det_params": {
+            "limit_side_len": 736,
+            "limit_type": "min",
+            "thresh": 0.3,
+            "max_side_limit": 4000,
+            "box_thresh": 0.6,
+            "unclip_ratio": 1.5
+        },
+        "text_type": "general",
+        "textline_orientation_angles": [
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "text_rec_score_thresh": 0.0,
+        "return_word_box": false,
+        "rec_texts": [
+            "浙江大学硕士学位论文",
+            "种类，鉴定茶叶质量的高低。",
+            "10",
+            "中国知网",
+            "https://www.cnki.net"
+        ],
+        "rec_scores": [
+            0.9994903802871704,
+            0.9996330738067627,
+            0.9991397857666016,
+            0.9940787553787231,
+            0.9967302083969116
+        ],
+        "rec_polys": [
+            [
+                [
+                    479,
+                    45
+                ],
+                [
+                    661,
+                    45
+                ],
+                [
+                    661,
+                    65
+                ],
+                [
+                    479,
+                    65
+                ]
+            ],
+            [
+                [
+                    146,
+                    115
+                ],
+                [
+                    448,
+                    115
+                ],
+                [
+                    448,
+                    138
+                ],
+                [
+                    146,
+                    138
+                ]
+            ],
+            [
+                [
+                    147,
+                    1536
+                ],
+                [
+                    172,
+                    1536
+                ],
+                [
+                    172,
+                    1560
+                ],
+                [
+                    147,
+                    1560
+                ]
+            ],
+            [
+                [
+                    39,
+                    1600
+                ],
+                [
+                    172,
+                    1600
+                ],
+                [
+                    172,
+                    1628
+                ],
+                [
+                    39,
+                    1628
+                ]
+            ],
+            [
+                [
+                    159,
+                    1601
+                ],
+                [
+                    383,
+                    1601
+                ],
+                [
+                    383,
+                    1628
+                ],
+                [
+                    159,
+                    1628
+                ]
+            ]
+        ],
+        "rec_boxes": [
+            [
+                479,
+                45,
+                661,
+                65
+            ],
+            [
+                146,
+                115,
+                448,
+                138
+            ],
+            [
+                147,
+                1536,
+                172,
+                1560
+            ],
+            [
+                39,
+                1600,
+                172,
+                1628
+            ],
+            [
+                159,
+                1601,
+                383,
+                1628
+            ]
+        ]
+    }
+}

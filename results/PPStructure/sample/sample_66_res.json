@@ -1,0 +1,322 @@
+{
+    "input_path": "../data/sample.pdf",
+    "page_index": 66,
+    "page_count": 74,
+    "width": 1129,
+    "height": 1663,
+    "model_settings": {
+        "use_doc_preprocessor": true,
+        "use_seal_recognition": false,
+        "use_table_recognition": true,
+        "use_formula_recognition": true,
+        "use_chart_recognition": true,
+        "use_region_detection": true,
+        "format_block_content": false,
+        "markdown_ignore_labels": [
+            "number",
+            "footnote",
+            "header",
+            "header_image",
+            "footer",
+            "footer_image",
+            "aside_text"
+        ]
+    },
+    "parsing_res_list": [
+        {
+            "block_label": "header",
+            "block_content": "浙江大学硕士学位论文",
+            "block_bbox": [
+                478,
+                53,
+                659,
+                71
+            ],
+            "block_id": 0,
+            "block_order": null
+        },
+        {
+            "block_label": "number",
+            "block_content": "58",
+            "block_bbox": [
+                151,
+                1533,
+                168,
+                1547
+            ],
+            "block_id": 1,
+            "block_order": null
+        },
+        {
+            "block_label": "footer",
+            "block_content": "中国知网https://www.cnki.net ",
+            "block_bbox": [
+                38,
+                1600,
+                381,
+                1624
+            ],
+            "block_id": 2,
+            "block_order": null
+        }
+    ],
+    "doc_preprocessor_res": {
+        "input_path": null,
+        "page_index": null,
+        "model_settings": {
+            "use_doc_orientation_classify": false,
+            "use_doc_unwarping": false
+        },
+        "angle": -1
+    },
+    "layout_det_res": {
+        "input_path": null,
+        "page_index": null,
+        "boxes": [
+            {
+                "cls_id": 12,
+                "label": "header",
+                "score": 0.9181308150291443,
+                "coordinate": [
+                    478.81341552734375,
+                    53.20496368408203,
+                    659.3223266601562,
+                    71.44612121582031
+                ]
+            },
+            {
+                "cls_id": 14,
+                "label": "footer",
+                "score": 0.9040166139602661,
+                "coordinate": [
+                    38.62904357910156,
+                    1600.012451171875,
+                    381.9263916015625,
+                    1624.958984375
+                ]
+            },
+            {
+                "cls_id": 3,
+                "label": "number",
+                "score": 0.8210205435752869,
+                "coordinate": [
+                    151.47897338867188,
+                    1533.483642578125,
+                    168.97567749023438,
+                    1547.829345703125
+                ]
+            }
+        ]
+    },
+    "overall_ocr_res": {
+        "input_path": null,
+        "page_index": null,
+        "model_settings": {
+            "use_doc_preprocessor": false,
+            "use_textline_orientation": true
+        },
+        "dt_polys": [
+            [
+                [
+                    481,
+                    53
+                ],
+                [
+                    661,
+                    53
+                ],
+                [
+                    661,
+                    73
+                ],
+                [
+                    481,
+                    73
+                ]
+            ],
+            [
+                [
+                    148,
+                    1531
+                ],
+                [
+                    173,
+                    1531
+                ],
+                [
+                    173,
+                    1553
+                ],
+                [
+                    148,
+                    1553
+                ]
+            ],
+            [
+                [
+                    39,
+                    1600
+                ],
+                [
+                    172,
+                    1600
+                ],
+                [
+                    172,
+                    1628
+                ],
+                [
+                    39,
+                    1628
+                ]
+            ],
+            [
+                [
+                    159,
+                    1601
+                ],
+                [
+                    383,
+                    1601
+                ],
+                [
+                    383,
+                    1628
+                ],
+                [
+                    159,
+                    1628
+                ]
+            ]
+        ],
+        "text_det_params": {
+            "limit_side_len": 736,
+            "limit_type": "min",
+            "thresh": 0.3,
+            "max_side_limit": 4000,
+            "box_thresh": 0.6,
+            "unclip_ratio": 1.5
+        },
+        "text_type": "general",
+        "textline_orientation_angles": [
+            0,
+            0,
+            0,
+            0
+        ],
+        "text_rec_score_thresh": 0.0,
+        "return_word_box": false,
+        "rec_texts": [
+            "浙江大学硕士学位论文",
+            "58",
+            "中国知网",
+            "https://www.cnki.net"
+        ],
+        "rec_scores": [
+            0.9993342161178589,
+            0.99968022108078,
+            0.9869279861450195,
+            0.9982778429985046
+        ],
+        "rec_polys": [
+            [
+                [
+                    481,
+                    53
+                ],
+                [
+                    661,
+                    53
+                ],
+                [
+                    661,
+                    73
+                ],
+                [
+                    481,
+                    73
+                ]
+            ],
+            [
+                [
+                    148,
+                    1531
+                ],
+                [
+                    173,
+                    1531
+                ],
+                [
+                    173,
+                    1553
+                ],
+                [
+                    148,
+                    1553
+                ]
+            ],
+            [
+                [
+                    39,
+                    1600
+                ],
+                [
+                    172,
+                    1600
+                ],
+                [
+                    172,
+                    1628
+                ],
+                [
+                    39,
+                    1628
+                ]
+            ],
+            [
+                [
+                    159,
+                    1601
+                ],
+                [
+                    383,
+                    1601
+                ],
+                [
+                    383,
+                    1628
+                ],
+                [
+                    159,
+                    1628
+                ]
+            ]
+        ],
+        "rec_boxes": [
+            [
+                481,
+                53,
+                661,
+                73
+            ],
+            [
+                148,
+                1531,
+                173,
+                1553
+            ],
+            [
+                39,
+                1600,
+                172,
+                1628
+            ],
+            [
+                159,
+                1601,
+                383,
+                1628
+            ]
+        ]
+    }
+}

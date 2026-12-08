@@ -1,0 +1,111 @@
+Learing Transferable Visual Models From Natural Language Supervision
+70
+RN50×64
+aYahoo
+ImageNet
+SUN
+Visual N-Grams
+72.4
+11.5
+23.0
+CLIP
+98.4
+76.2
+58.5
+65
+Table 1. Comparing CLIP to prior zero-shot transfer image classi-
+v ()
+5 point
+improvement
+fication results. CLIP improves performance on all three datasets
+60
+by a large amount. This improvement reflects many differences
+in the 4 years since the development of Visual N-Grams (Li et al.,
+RN50×16
+2017).
+4X efficiency gain
+55
+RN50x4
+CLIP is a significant step towards flexible and practical
+zero-shot computer vision classifiers. As mentioned above,
+50
+RN101
+the comparison to Visual N-Grams is meant for contextu-
+alizing the performance of CLIP and should not be inter-
+RN50
+Prompt engineering and ensembling
+preted as a direct methods comparison between CLIP and
+Contextless class names (Li et al. 2017)
+Visual N-Grams as many performance relevant differences
+45
+6.1
+9.9
+between the two systems were not controlled for. For in-
+21.5
+75.3
+265.9
+Model GFLOPs
+stance, we train on a dataset that is 10x larger, use a vision
+model that requires nearly 100x more compute per predic-
+Figure 4. Prompt engineering and ensembling improve zero-
+tion, likely used over 1000x their training compute, and
+shot performance. Compared to the baseline of using contextless
+use a transformer-based model which did not exist when
+class names, prompt engineering and ensembling boost zero-shot
+Visual N-Grams was published. As a closer comparison, we
+classification performance by almost 5 points on average across
+trained a CLIP ResNet-50 on the same YFCC100M dataset
+36 datasets. This improvement is similar to the gain from using
+that Visual N-Grams was trained on and found it matched
+4 times more compute with the baseline zero-shot method but is
+their reported ImageNet performance within a V100 GPU
+"free" when amortized over many predictions.
+day. This baseline was also trained from scratch instead of
+being initialized from pre-trained ImageNet weights as in
+Visual N-Grams.
+chosen somewhat haphazardly and do not anticipate issues
+CLIP also outperforms Visual N-Grams on the other 2 re-
+related to zero-shot transfer which relies on task description
+ported datasets. On aYahoo, CLIP achieves a 95% reduction
+in order to transfer successfully.
+in the number of errors, and on SUN, CLIP more than dou-
+A common issue is polysemy. When the name of a class
+bles the accuracy of Visual N-Grams. To conduct a more
+comprehensive analysis and stress test, we implement a
+is the only information provided to CLIP's text encoder it
+much larger evaluation suite detailed in Appendix A. In
+is unable to differentiate which word sense is meant due to
+the lack of context. In some cases multiple meanings of the
+total we expand from the 3 datasets reported in Visual N-
+same word might be included as different classes in the same
+Grams to include over 30 datasets and compare to over 50
+dataset! This happens in ImageNet which contains both
+existing computer vision systems to contextualize results.
+construction cranes and cranes that fly. Another example is
+found in classes of the Oxford-IIIT Pet dataset where the
+3.1.4. PROMPT ENGINEERING AND ENSEMBLING
+word boxer is, from context, clearly referring to a breed of
+Most standard image classification datasets treat the infor-
+dog, but to a text encoder lacking context could just as likely
+mation naming or describing classes which enables natural
+refer to a type of athlete.
+language based zero-shot transfer as an afterthought. The
+Another issue we encountered is that it's relatively rare in
+vast majority of datasets annotate images with just a numeric
+our pre-training dataset for the text paired with the image
+id of the label and contain a file mapping these ids back to
+to be just a single word. Usually the text is a full sentence
+their names in English. Some datasets, such as Flowers102
+describing the image in some way. To help bridge this
+and GTSRB, don't appear to include this mapping at all
+distribution gap, we found that using the prompt template
+in their released versions preventing zero-shot transfer en-
+"A photo of a {1abel}." to be a good default that
+tirely.2 For many datasets, we observed these labels may be
+helps specify the text is about the content of the image. This
+2Alec learned much more about flower species and German
+often improves performance over the baseline of using only
+traffic signs over the course of this project than he originally antic-
+the label text. For instance, just using this prompt improves
+ipated.
+accuracy on ImageNet by 1.3%.
