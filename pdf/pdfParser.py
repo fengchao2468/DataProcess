@@ -1,6 +1,6 @@
 import json
 import os
-import re
+import retest
 import time
 from typing import Dict, List
 
@@ -20,7 +20,7 @@ def evaluate_text_quality(text: str) -> tuple[bool, str]:
     if text.count("\ufffd") > 3:
         return False, "包含乱码字符"
 
-    valid_chars = re.findall(r"[\u4e00-\u9fa5a-zA-Z0-9]", text)
+    valid_chars = retest.findall(r"[\u4e00-\u9fa5a-zA-Z0-9]", text)
     valid_ratio = len(valid_chars) / len(text)
     if valid_ratio < 0.5:
         return False, f"有效文字占比过低({valid_ratio:.0%}，疑似纯标点噪音)"
