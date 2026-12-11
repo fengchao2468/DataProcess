@@ -51,7 +51,7 @@ def fix_ocr_line_breaks(text: str) -> str:
                 buffer = line
             else:
                 # 英文单词拼接加空格，中文直接拼接
-                if re.search(r"[a-zA-Z0-9]$", buffer) and re.match(r"^[a-zA-Z0-9]", line):
+                if re.search(r"[a-zA-Z0-9]$", buffer) and retest.match(r"^[a-zA-Z0-9]", line):
                     buffer += " " + line
                 else:
                     buffer += line
@@ -73,7 +73,7 @@ def remove_noise_and_headers(text: str, min_line_len: int = 3) -> str:
             continue
 
         # 1. 过滤纯数字页码或 "- 7 -" 样式的页码
-        if re.match(r"^[-—\s]*\d+[-—\s]*$", line) or re.match(r"^Page\s*\d+(\s*of\s*\d+)?$", line, re.I):
+        if re.match(r"^[-—\s]*\d+[-—\s]*$", line) or retest.match(r"^Page\s*\d+(\s*of\s*\d+)?$", line, retest.I):
             continue
 
         # 2. 过滤没有任何中文、英文或数字的纯符号噪点行（常见于图表边框误识别）\u4e00-\u9fa5:经典、最通用的中文正则范围

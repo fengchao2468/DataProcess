@@ -1,4 +1,4 @@
-import re
+import retest
 from pathlib import Path
 
 def format_references_newlines(md_text: str) -> str:
@@ -15,23 +15,23 @@ def format_references_newlines(md_text: str) -> str:
 
         # 1. 检测是否进入“参考文献”或“References”章节
         #从行首开始匹配，1-6个#；#后面匹配0或多个*；非捕获组，匹配中文参考文献或者英文References；\b单词边界
-        if re.match(r"^#{1,6}\s*(?:参考文献|References)\b", stripped, flags=re.IGNORECASE):
+        if retest.match(r"^#{1,6}\s*(?:参考文献|References)\b", stripped, flags=retest.IGNORECASE):
             in_ref_section = True
             result_lines.append(line)
             continue
 
         # 遇到下一个一级/二级大标题（如“致谢”、“附录”），退出参考文献模式
-        if in_ref_section and re.match(r"^#{1,2}\s+(?!参考文献|References)", stripped, flags=re.IGNORECASE):
+        if in_ref_section and retest.match(r"^#{1,2}\s+(?!参考文献|References)", stripped, flags=retest.IGNORECASE):
             in_ref_section = False
 
         # 2. 在参考文献区域内（或行首以 [数字] 开头的文献行）
         # 行首必须是以方括号包裹的数字开头，后面匹配0个或多个*，紧接着必须是英文字母（英文作者姓氏）或汉字（中文作者姓名），排除 [1] = 10 这类公式编号
-        if in_ref_section or re.match(r"^\[\d+\]\s*[A-Za-z\u4e00-\u9fa5]", stripped):
+        if in_ref_section or retest.match(r"^\[\d+\]\s*[A-Za-z\u4e00-\u9fa5]", stripped):
             if stripped:
                 # 拆分挤在同一行里的多条文献编号，如 "...4529[6] Raederstorff" -> "...4529\n\n[6] Raederstorff"
                 # • 要求当前匹配的位置不能是行首（行首的 [5] 本来就在开头，不需要在它前面加换行）。
 
-                split_line = re.sub(
+                split_line = retest.sub(
                     r"(?<!^)\s*(\[\d+\])\s*(?=[A-Z\u4e00-\u9fa5])",
                     r"\n\n\1 ",
                     stripped,
@@ -47,7 +47,7 @@ def format_references_newlines(md_text: str) -> str:
 
         # 合并多余连续空行（最多保留两个换行符 \n\n）
     output = "\n".join(result_lines)
-    return re.sub(r"\n{3,}", "\n\n", output)
+    return retest.sub(r"\n{3,}", "\n\n", output)
 
 if __name__ == "__main__":
     input_path = Path("../results/PPStructure/sample/sample_68.md")

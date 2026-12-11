@@ -1,4 +1,4 @@
-import re
+import retest
 from typing import List, Dict, Any, Optional
 from pathlib import Path
 import json
@@ -16,14 +16,14 @@ DEFAULT_WATERMARK_PATTERNS = [
 
 # 将所有规则用 | 合并为一个编译好的正则对象（忽略大小写）
 # 	为什么要套 (?:...)：• 防止各条规则内部自带的 |（或逻辑）在拼接后发生优先级混乱；同时“非捕获”意味着正则引擎只做整体分组匹配，不额外占用内存去保存子匹配结果，性能更好。
-COMPILED_WATERMARK_RE = re.compile(
+COMPILED_WATERMARK_RE = retest.compile(
     "|".join(f"(?:{p})" for p in DEFAULT_WATERMARK_PATTERNS),
-    flags=re.IGNORECASE
+    flags=retest.IGNORECASE
 )
 
 def filter_watermark_blocks(
         blocks: List[Dict[str, Any]],
-        custom_pattern: Optional[re.Pattern] = None,
+        custom_pattern: Optional[retest.Pattern] = None,
         text_key: str = "text",
         drop_labels: Optional[List[str]] = None
 ) -> List[Dict[str, Any]]:
@@ -56,7 +56,7 @@ def filter_watermark_blocks(
     return clean_blocks
 
 def clean_markdown_watermark(md_text: str,
-                             custom_pattern: Optional[re.Pattern] = None)-> str:
+                             custom_pattern: Optional[retest.Pattern] = None)-> str:
     cleaned_lines = []
     in_code_block = False
     pattern = custom_pattern or COMPILED_WATERMARK_RE
@@ -80,7 +80,7 @@ def clean_markdown_watermark(md_text: str,
 def process_ppstructure_json(
         input_json_path: str,
         output_json_path: str,
-        custom_pattern: Optional[re.Pattern] = None,
+        custom_pattern: Optional[retest.Pattern] = None,
         drop_labels: Optional[List[str]] = None
 ):
     """读取本地 JSON -> 清洗排序 -> 保存新 JSON"""
@@ -113,7 +113,7 @@ def process_ppstructure_json(
 
 def process_ppstructure_md(input_json_path: str,
                            output_json_path: str,
-                           custom_pattern: Optional[re.Pattern] = None):
+                           custom_pattern: Optional[retest.Pattern] = None):
 
     input_path = Path(input_json_path)
     output_path = Path(output_json_path)
@@ -127,7 +127,7 @@ def process_ppstructure_md(input_json_path: str,
     print(f"MD处理完成！已保存至: {output_path}")
 
 if __name__ == "__main__":
-    my_watermark_re = re.compile(r"中国知网https://www.cnki.net", re.IGNORECASE)
+    my_watermark_re = retest.compile(r"中国知网https://www.cnki.net", retest.IGNORECASE)
 
     # process_ppstructure_json(
     #     input_json_path="../results/PPStructure/sample/sample_0_res.json",       # 你存到本地的 JSON 路径

@@ -1,4 +1,4 @@
-import re
+import retest
 from wordsegment import load, segment
 
 # 初始化词典（只需加载一次，耗时约 0.2 秒）
@@ -7,11 +7,11 @@ load()
 def fix_basic_english_spaces(text: str) -> str:
     # 小写字母紧跟大写字母 -> 补空格 (如 "studyResults" -> "study Results")
     # 排除常见专有名词前缀如 McDonald, iOS, eBay 等
-    text = re.sub(r"([a-z])([A-Z][a-z])", r"\1 \2", text)
+    text = retest.sub(r"([a-z])([A-Z][a-z])", r"\1 \2", text)
     # 英文句号、逗号、分号、冒号后紧跟英文字母 -> 补空格 (如 "However,the" -> "However, the")
     # 排除小数点 (如 0.5) 和网址/文件名 (如 .com, .pdf)
-    text = re.sub(r"([,;:])([a-zA-Z])", r"\1 \2", text)
-    text = re.sub(r"(?<![0-9])\.([A-Z][a-zA-Z]+)", r". \1", text)
+    text = retest.sub(r"([,;:])([a-zA-Z])", r"\1 \2", text)
+    text = retest.sub(r"(?<![0-9])\.([A-Z][a-zA-Z]+)", r". \1", text)
     return text
 
 def restore_english_spaces(text: str) -> str:
@@ -32,7 +32,7 @@ def restore_english_spaces(text: str) -> str:
 
     # 匹配连续 8 个以上的纯小写英文字母（避免误拆短单词）
     # 匹配一个独立的、完全由 8 个或更多小写英文字母组成的连续字符串（单词）。
-    return re.sub(r"\b[a-z]{3,}\b", _split_long_word, text)
+    return retest.sub(r"\b[a-z]{3,}\b", _split_long_word, text)
 
 if __name__ == "__main__":
 
