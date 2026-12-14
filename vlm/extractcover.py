@@ -1,5 +1,5 @@
 import json
-import re
+import retest
 from pathlib import Path
 from paddlex import create_model
 from paddleocr import DocVLM
@@ -23,8 +23,8 @@ UNIVERSAL_COVER_PROMPT = """你是一个专业的学术文献元数据提取助�
 
 def parse_vlm_json(raw_output: str) -> dict:
     """安全提取并解析模型返回的 JSON 字符串，防止前后夹杂多余字符"""
-    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_output.strip(), flags=re.IGNORECASE)
-    match = re.search(r"\{[\s\S]*\}", cleaned)
+    cleaned = retest.sub(r"^```(?:json)?\s*|\s*```$", "", raw_output.strip(), flags=retest.IGNORECASE)
+    match = retest.search(r"\{[\s\S]*\}", cleaned)
     if match:
         return json.loads(match.group(0))
     raise ValueError(f"无法解析模型输出为 JSON: {raw_output}")
@@ -44,7 +44,7 @@ def extract_universal_thesis_cover(image_path: str | Path) -> dict:
     # 后处理兜底：清洗可能残留的下划线或首尾空格
     for key in ["university", "department", "author", "title_zh", "title_en"]:
         if isinstance(metadata.get(key), str):
-            val = re.sub(r"_{2,}", "", metadata[key]).strip()
+            val = retest.sub(r"_{2,}", "", metadata[key]).strip()
             metadata[key] = val if val else None
 
     return metadata

@@ -3,7 +3,7 @@ from os.path import join
 
 from text_preprocessing import preprocess_text, substitute_token, remove_itemized_bullet_and_numbering, remove_name, \
     remove_ssn, remove_credit_card_number, remove_special_character, remove_whitespace, tokenize_word, \
-    remove_phone_number, expand_contraction, normalize_unicode
+    remove_phone_number, expand_contraction, normalize_unicode, check_spelling
 from text_preprocessing import to_lower,remove_email,remove_url,remove_punctuation,lemmatize_word
 
 def ensure_str(func):
@@ -44,18 +44,22 @@ if __name__ =="__main__":
 
     pipeline = [
         normalize_unicode,
-        expand_contraction,  # str -> str
         remove_itemized_bullet_and_numbering, # str -> str ，remove_itemized_bullet_and_numbering 的正则规则通常要求序号前面带有空白或换行符（例如匹配 "\s\d+\."）
         remove_credit_card_number, # str -> str
         remove_phone_number, # str -> str. 去除美国号码，不适用中国号码
         remove_ssn, # str -> str
-        remove_special_character, # str -> str
+        remove_special_character, # str -> 默认只清理“不在常规 ASCII 标点范围内的特殊字符”（即保留了 string.punctuation），因此 $ 和常规标点被放行了
+        expand_contraction,  # str -> str
+        remove_punctuation,
+        remove_name, #Union[str, List[str]]) -> List[str] remove_name 底层使用的是 NLTK 的 ne_chunk（基于早期的最大熵统计模型，而非词典）。
+        " ".join,
         to_lower, # str -> str
+        #check_spelling, # 会把ssn改为son
         tokenize_word, # str -> List[str]
         custom_sub, # List[str] -> List[str]
         " ".join, #List[str] -> str
         remove_whitespace, # str -> str
-     #   remove_name, #Union[str, List[str]]) -> List[str] remove_name 底层使用的是 NLTK 的 ne_chunk（基于早期的最大熵统计模型，而非词典）。
+     #
         lemmatize_word #Union[str, List[str]]) -> List[str]
     ]
   #  safe_pipeline = [ensure_str(step) for step in pipeline]

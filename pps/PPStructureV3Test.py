@@ -58,10 +58,34 @@ def extract_document_layout(img_path: str, output_dir: str = "../results"):
       #  text_det_unclip_ratio=1.5, #恢复默认的文本检测框外扩比例（切勿用 1.8，防止表格相邻列文本框粘连）
 
       #  z针对第31页，表格中两列内容合并：2. 缩小文本框外扩比例（默认 1.5 -> 1.25），防止表格里相邻列的文字外扩后粘连在一起！
-        text_det_unclip_ratio=1.25,
-        text_det_limit_side_len=2048,
+       # text_det_unclip_ratio=1.25,
+       # text_det_limit_side_len=2048,
 
 
+        # 针对论文小字调优第一次
+        # 1. 调大检测边长上限（默认 960）：提升高分辨率论文截图的小字检出率
+        # text_det_limit_side_len=1920,
+        # text_det_limit_type='max',
+        # # 2. 降低检测二值化阈值（默认 0.3）和框阈值（默认 0.6）：防止小字和上标数字被过滤掉
+        # text_det_thresh=0.2,
+        # text_det_box_thresh=0.4,
+        # # 3. 适当放大文本框裁剪比例（默认 1.5）：避免上标数字（如 Koong¹）顶部被裁断
+        # text_det_unclip_ratio=1.8,
+        # # 4. 英文论文建议显式指定 lang='en'，识别精度高于中英混合模型
+        # lang='en',
+
+        #第二次
+        lang="en",
+            # 2. 关键：改用 "min" 或调大上限到 4000，防止超宽长图被缩小！
+        text_det_limit_side_len=2500,
+        text_det_limit_type="min",  # 保证短边至少达到 2500，绝不向下压缩原图
+            # 3. 识别模型务必换成 server 级高精度模型（mobile 模型对密集小字极易乱码）
+        text_detection_model_name="PP-OCRv5_server_det",
+        text_recognition_model_name="PP-OCRv5_server_rec",
+            # 4. 稍微降低 unclip_ratio，防止行距较近的 5 行小字粘连在一起
+        text_det_unclip_ratio=1.5,
+
+        use_formula_recognition=False,
         # layout_threshold={
         #     "footnote": 0.1,  # 降低脚注检出门槛
         #     "text": 0.55      # 略微提高普通正文门槛，减少误判
@@ -73,7 +97,8 @@ def extract_document_layout(img_path: str, output_dir: str = "../results"):
     # 2. 执行版面解析与推理
     results = pipeline.predict(input=img_path,
         # 4. 针对无线三线表，开启基于单元格的 OCR 切分重识别（防止跨列粘连）
-        use_ocr_results_with_table_cells=True,)
+       # use_ocr_results_with_table_cells=True,
+                               )
 
 
     for idx, res in enumerate(results):
@@ -128,4 +153,4 @@ def extract_document_layout(img_path: str, output_dir: str = "../results"):
 # ==========================================
 if __name__ == "__main__":
     # 传入你的论文图片路径
-    extract_document_layout("../data/sample_image31.png", output_dir="../results/sample_image31") #image1.png
+    extract_document_layout("../data/image_9765.png", output_dir="../results/image_9765") #image1.png

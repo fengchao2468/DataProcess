@@ -102,7 +102,7 @@ def save_text_to_file(text_lines: List[str], output_path: str) -> None:
 # ==========================================
 if __name__ == "__main__":
     # 1. 全局初始化一次引擎
-    engine = init_ocr_engine(lang="ch", use_gpu=False)
+    engine = init_ocr_engine(lang="en", use_gpu=False)
 
     # 2. 示例：调用图片识别函数
     # try:
@@ -119,13 +119,13 @@ if __name__ == "__main__":
 
     # 3. 示例：调用 PDF 识别函数
     try:
-        pdf_res = recognize_pdf(engine, "../data/sample.pdf", min_score=0.6)
+        pdf_res = recognize_pdf(engine, "../data/PMC10226256.pdf", min_score=0.6)
         print("\n--- PDF 识别结果 ---")
         all_pdf_lines = []
         for page_num, lines in pdf_res.items():
             all_pdf_lines.append(f"=== 第 {page_num} 页 ===")
             all_pdf_lines.extend(lines)
 
-        save_text_to_file(all_pdf_lines, "pdf_output.txt")
+        save_text_to_file(all_pdf_lines, "output/PMC10226256_output.txt")
     except FileNotFoundError as e:
         print(e)

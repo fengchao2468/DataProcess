@@ -1,4 +1,4 @@
-import re
+import retest
 from typing import List, Optional
 
 from datasketch import MinHash, MinHashLSH  # 近似去重
@@ -11,9 +11,9 @@ def clean_text(raw_text: str) -> str:
     """基础文本清洗：统一换行、合并多余空格"""
     if not raw_text:
         return ""
-    text = re.sub(r"\r\n|\r", "\n", raw_text)
-    text = re.sub(r"\n{2,}", "\n", text)
-    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = retest.sub(r"\r\n|\r", "\n", raw_text)
+    text = retest.sub(r"\n{2,}", "\n", text)
+    text = retest.sub(r"[ \t]{2,}", " ", text)
     return text.strip()
 # ==========================================
 # 1. 数据质量标准定义 (Pydantic 校验规则)

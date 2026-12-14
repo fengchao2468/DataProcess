@@ -1,5 +1,5 @@
 import json
-import re
+import retest
 
 def extract_paper_metadata(pp_json_data):
     """
@@ -62,10 +62,10 @@ def extract_paper_metadata(pp_json_data):
 
     # 第二步：在 [标题底部, 摘要顶部] 区间以及首页 [footnote] 中分离作者与机构
     # 机构/邮箱常见特征词（覆盖中英文）
-    org_pattern = re.compile(
+    org_pattern = retest.compile(
         r'(university|institute|department|school|college|laboratory|lab|center|centre|academy|hospital|corp|inc|ltd|'
         r'大学|学院|研究所|实验室|中心|研究院|医院|公司|重点实验室|@|邮编|\d{6})',
-        re.IGNORECASE
+        retest.IGNORECASE
     )
 
     for block in blocks:
@@ -85,7 +85,7 @@ def extract_paper_metadata(pp_json_data):
                     metadata["affiliations"].append(line)
                 else:
                     # 排除诸如 "Received: xxx; Accepted: xxx" 等期刊收稿日期干扰
-                    if not re.search(r'(received|accepted|published|doi:|收稿日期|基金项目)', line, re.IGNORECASE):
+                    if not retest.search(r'(received|accepted|published|doi:|收稿日期|基金项目)', line, retest.IGNORECASE):
                         metadata["authors"].append(line)
 
         # 情况 B：首页底部的脚注（很多双栏/IEEE/中文期刊会把作者单位或通讯邮箱放在 footnote）

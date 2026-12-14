@@ -47,8 +47,8 @@ def extract_block_info(b: dict) -> tuple[str, float, bool]:
                 sizes.append(round(span.get("size", 10.0), 1))
                 is_b = bool(span.get("flags", 0) & 16) or ("bold" in span.get("font", "").lower())
                 bolds.append(is_b)
-    full_text = " ".join("".join(texts).split())
-    main_size = max(set(sizes), key=sizes.count) if sizes else 10.0
+    full_text = " ".join(" ".join(texts).split()) #.split()（无参切分，消灭所有杂乱空白）
+    main_size = max(set(sizes), key=sizes.count) if sizes else 10.0 #key=sizes.count（按出现频次打分）
     is_bold = (sum(bolds) > len(bolds) / 2) if bolds else False
     return full_text, main_size, is_bold
 
@@ -388,6 +388,7 @@ def parse_academic_pdf(pdf_path):
 
     structured_data = []
     in_references = False  # 状态机：进入参考文献区域后，后续普通块全归为引用条目
+    in_abstract = False
 
     for page_num, page in enumerate(doc):
         h_lines_y = get_horizontal_lines_y(page)
@@ -447,8 +448,15 @@ def parse_academic_pdf(pdf_path):
                     in_references = True
                 else:
                     in_references = False
+
+                if role == "ABSTRACT_HEADER":
+                    in_abstract = True
+                else:
+                    in_abstract = False
             elif in_references :
                 role = "REFERENCE_ITEM"
+            elif in_abstract :
+                role = "ABSTRACT_ITEM"
 
             structured_data.append({
                 "page": page_num + 1,
@@ -479,6 +487,9 @@ if __name__ == "__main__":
             print(item['text'])
         elif item['role'] == "REFERENCE_ITEM":
             print("===================REFERENCE_ITEM=====================")
+            print(item['text'])
+        elif item['role'] == "ABSTRACT_ITEM":
+            print("=================ABSTRACT_ITEM=====================")
             print(item['text'])
 
 
