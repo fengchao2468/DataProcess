@@ -90,6 +90,7 @@ def extract_document_layout(img_path: str, output_dir: str = "../results"):
         #     "footnote": 0.1,  # 降低脚注检出门槛
         #     "text": 0.55      # 略微提高普通正文门槛，减少误判
         # }
+        enable_mkldnn=False,# 在 CPU 上启用 oneDNN（MKL-DNN）加速时的一个已知缺陷，禁用
 
 
     )
@@ -120,11 +121,12 @@ def extract_document_layout(img_path: str, output_dir: str = "../results"):
         abstract = []
         author = []
         parsing_res_list = res.json["res"].get("parsing_res_list", [])
+        labels = set()
         for block in clean_and_merge_academic_blocks(parsing_res_list):
             block_label = block.get("block_label")     # 类型: text(正文), table(表格), figure(图表), title(标题)等
             block_content = block.get("block_content") # 提取出的文本或表格 HTML/Markdown
             block_order = block.get("block_order")     # 自动计算出的阅读顺序序号
-
+            labels.add(block_label)
             print(f"[顺序 {block_order} | 类型: {block_label}]")
             print(block_content)
             print("-" * 40)
@@ -147,10 +149,11 @@ def extract_document_layout(img_path: str, output_dir: str = "../results"):
         print("title:", title)
         print("abstract:", abstract)
         print("author:", author)
+        print(f"labels:{labels}")
 
 # ==========================================
 # 调用示例
 # ==========================================
 if __name__ == "__main__":
     # 传入你的论文图片路径
-    extract_document_layout("../data/image_9765.png", output_dir="../results/image_9765") #image1.png
+    extract_document_layout("../data/PMC10226256.pdf", output_dir="../results/PPStructure/PMC10226256") #image1.png
